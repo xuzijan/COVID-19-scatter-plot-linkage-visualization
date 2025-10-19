@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>COVID-19 散点图联动可视化</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-row">
+        <div class="header-left">
+          <h1>COVID-19 不同国家伤亡散点图</h1>
+          <p class="author">徐子健，DCAI5024课程作业</p>
+        </div>
+        <div class="header-right">
+          <div class="date-slider-horizontal">
+            <label for="date-slider">选择日期：</label>
+            <input type="range" id="date-slider" min="0" max="0" value="0" step="1" />
+            <span id="slider-date">加载中…</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="layout-full">
+        <section class="chart-panel" id="panel-total">
+          <h2>Total Cases vs Total Deaths</h2>
+          <div id="chart-total" class="chart"></div>
+        </section>
+        <section class="chart-panel" id="panel-new">
+          <h2>New Cases vs New Deaths</h2>
+          <div id="chart-new" class="chart"></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="tooltip" class="tooltip" style="opacity:0"></div>
+    <div id="tooltip-peer" class="tooltip tooltip-peer" style="opacity:0"></div>
+
+    <footer>
+      
+    </footer>
+
+    <script src="./main.js"></script>
+  </body>
+  </html>

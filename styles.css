@@ -1,0 +1,70 @@
+/* 日期滑动条样式 */
+.slider-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+#date-slider{width:260px;}
+#slider-date{font-weight:600;color:#2a6;}
+:root{
+  --bg:#fff;
+  --fg:#222;
+  --muted:#666;
+  --grid:#eee;
+  --accent:#2a6;
+  --hover:#d33;
+}
+
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,PingFang SC,Microsoft YaHei,sans-serif;margin:0;background:var(--bg);color:var(--fg)}
+header{padding:16px 20px;border-bottom:1px solid #eee}
+.header-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.header-left{flex:1}
+.header-left h1{margin:0 0 6px;font-size:20px}
+.author{margin:0;font-size:14px;color:#2a6;font-weight:600;letter-spacing:0.5px}
+.header-right{flex:0 0 auto}
+.date-slider-horizontal{display:flex;align-items:center;gap:10px}
+.date-slider-horizontal label{font-size:14px;color:#666;white-space:nowrap}
+#date-slider{width:200px;height:24px;accent-color:#2a6}
+#slider-date{font-weight:600;color:#2a6;font-size:14px;white-space:nowrap}
+#date-note{margin:0;color:var(--muted)}
+
+main{padding:16px 20px}
+.layout-full{display:flex;flex-direction:column;gap:16px}
+.chart-panel{background:#fafafa;border:1px solid #eee;border-radius:8px;padding:12px 18px 6px 18px}
+.chart-panel h2{font-size:18px;margin:0 0 8px;color:#333}
+.chart{width:100%;height:480px}
+
+.axis-title{font-size:12px;fill:#444}
+.axis text{font-size:11px;fill:#444}
+.grid line{stroke:var(--grid)}
+.grid path{display:none}
+
+circle.dot{opacity:.8;transition:opacity .15s ease, r .15s ease, stroke-width .15s}
+circle.dot.hovered{opacity:1;stroke:var(--hover);stroke-width:2;r:6}
+circle.dot.peer-hovered{
+  stroke:var(--accent);
+  stroke-width:3;
+  opacity:1;
+  r:7;
+  filter:drop-shadow(0 0 4px var(--accent));
+}
+
+.tooltip{position:fixed;pointer-events:none;background:#222;color:#fff;padding:8px 10px;border-radius:6px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:240px;z-index:1000}
+.tooltip-peer{background:#2a6;box-shadow:0 4px 14px rgba(0,170,102,.3);z-index:999}
+.tooltip .tt-name{font-weight:600;margin-bottom:4px}
+.tooltip .tt-row{display:flex;justify-content:space-between;gap:10px}
+.tooltip .tt-row span{color:#bbb}
+
+footer{padding:10px 20px;border-top:1px solid #eee;color:var(--muted);font-size:12px}
+.note{margin:0 0 4px}
+.source{margin:0}
+
+@media (max-width: 900px){
+  .header-row{flex-direction:column;align-items:flex-start;}
+  .date-slider-horizontal{width:100%;}
+  #date-slider{flex:1;min-width:200px;}
+}
+
+.error{color:#b00020}
